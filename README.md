@@ -1,6 +1,6 @@
 # Documento técnico: Um algoritmo aberto para a fiscalidade de criptoativos em Portugal
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.5.4-blue.svg)]()
+[![Version](https://img.shields.io/badge/version-1.5.5-blue.svg)]()
 
 ---
 
@@ -111,8 +111,7 @@ Este documento descreve um algoritmo fiscal, desenhado para estar em conformidad
 O motor opera sobre os seguintes princípios fundamentais:
 
 1. **FIFO por entidade depositária (Art. 43.º, n.º 9):** O método `FIFO (First-In, First-Out)` é aplicado individualmente a cada "entidade depositária" com custódia de terceiros (ex.: *exchanges* como Kraken ou Binance). Todas as carteiras *self-custody* (frias, quentes, etc.) são agregadas e tratadas como uma única entidade depositária global para efeitos de cálculo, a menos que o utilizador opte por exceção de titularidade.
-   * **Exceção de titularidade e carteiras terceiras numa aplicação**
-O utilizador pode optar por isolar uma carteira *self-custody* específica alterando a sua classificação `type: 'Other'`. Ao marcar a carteira com este tipo, a carteira passa a ser considerada uma entidade terceira independente. Como consequência, será ignorada no calculo mas todas as transferências de origem em carteiras titulares *(type: 'Exchange', 'Cold Wallet', 'Hot Wallet')* para esta carteira serão processadas como alienações onerosas, gerando a respetiva baixa na pilha do FIFO global do utilizador.
+   * **Exceção de titularidade:** o utilizador pode isolar uma carteira *self-custody* alterando a sua classificação para `type: 'Other'`. A carteira passa a ser uma entidade terceira independente: é ignorada no cálculo, e as transferências de carteiras titulares (`type: 'Exchange'`, `'Cold Wallet'` ou `'Hot Wallet'`) para essa carteira são tratadas como alienações onerosas, com baixa na pilha FIFO.
 
 2. **Transferência entre entidades é um evento neutro:** Transferir ativos entre entidades do mesmo titular é uma mera mudança de local de custódia. **Não é um evento tributável**. O lote transferido mantém **custo e data de aquisição originais**.
 
@@ -126,7 +125,7 @@ O utilizador pode optar por isolar uma carteira *self-custody* específica alter
 
 6. **Distinção security tokens vs. criptoativos comuns:**
    * **Criptoativos comuns (valores não mobiliários ex: BTC, ETH):** Isentos de imposto se detidos por >= 365 dias em jurisdições cooperantes.
-   * **Security tokens (valores mobiliários):** **Nunca isentos**. Sempre tributados à taxa de 28% (ou englobamento), independentemente do tempo de detenção.
+   * **Security tokens (valores mobiliários):** **Nunca isentos**. Sempre tributados à taxa de 28%, ou 35% em jurisdição não cooperante, independentemente do tempo de detenção.
 
 ---
 
@@ -146,12 +145,12 @@ O algoritmo calcula os seguintes estados implícitos no momento da transação:
 * **Destino declarativo**: Determinado de forma dinâmica no processamento. Se `type` for 'Exchange' e `countryCode` for 'PT', as mais-valias de curto prazo seguem para o **Anexo G**. Se `type` for 'Exchange' e `countryCode` for diferente de 'PT' (ex: 'IE'), seguem para o **Anexo J**. Para carteiras pessoais ou DeFi (`type` igual a 'Cold Wallet' ou 'Hot Wallet'), o algoritmo assume por defeito o `countryCode` de residência do sujeito passivo (ex: 'PT') para efeitos de `fiscalEligibility`, mas encaminha sempre o curto prazo para o **Anexo J**, uma vez que a custódia não pertence a um intermediário financeiro nacional.
 
 #### Estrutura do lote [(`Lot`)](docs/modelo_lot.md)
-Este modelo representa o inventário analítico de criptoativos em tempo de execução, funcionando como uma pilha cronológica para o método FIFO dentro de cada silo. Ao contrário de um lote simples, este modelo suporta a agregação de múltiplas frações com custos e datas diferentes resultantes de transferências neutras, mantendo a integridade através de uma árvore genealógica de sub-lotes.
+Este modelo representa o inventário analítico de criptoativos em tempo de execução, funcionando como uma pilha cronológica para o método FIFO dentro de cada entidade. Este modelo agrega frações com custos e datas diferentes, resultantes de transferências neutras, e mantém o histórico de proveniência dos sub-lotes.
 
 Cada `Lot` possui as seguintes propriedades essenciais:
 
 * **`id`**: Identificador único do lote (UUID).
-* **`entity_id`**: O identificador do silo analítico (o nome direto da exchange ou a constante unificada `"SELF_CUSTODY_GLOBAL"`).
+* **`entity_id`**: O identificador da entidade (o nome da exchange ou a constante `"SELF_CUSTODY_GLOBAL"`).
 * **`asset`**: O símbolo do criptoativo (ex: "BTC", "ETH").
 * **`acquisition_date`**: Data em que o lote macro consolidado deu entrada na carteira atual.
 * **`amount`**: Quantidade total agregada do ativo contida neste lote específico.
@@ -187,7 +186,7 @@ O motor de cálculo opera utilizando o Euro (EUR) como moeda base universal. Sem
 
 #### 1. Indexação de criptoativos
 **Preço de mercado exato:** Se a API externa disponibilizar a cotação histórica correspondente ao segundo exato da transação, o motor utiliza esse valor.  
-**Preço de fecho diário:** Caso apenas existam dados diários agregados, o critério obrigatório é o valor de fecho às 23:59:59 UTC do dia da operação. Fica interdito o uso de médias diárias voláteis.
+**Preço de fecho diário:** Caso apenas existam dados diários agregados, usa-se o valor de fecho às 23:59:59 UTC do dia da operação. Não são usadas médias diárias.
 
 #### 2. Normalização cambial de moedas fiduciárias
 Sempre que o valor obtido esteja expresso numa divisa diferente de EUR, o sistema efetua a conversão aplicando a paridade oficial:  
@@ -266,9 +265,9 @@ Antes de calcular o prazo de detenção, o algoritmo valida o `fiscalEligibility
 Para cada lote consumido: **`data de aquisição efetiva = originalAcquisitionDate ?? acquisitionDate`**
 
 **Regra de tributação:**
-1. Se `isSecurityToken == true`: **Sempre tributável** (28% ou englobamento).
+1. Se `isSecurityToken == true`: **Sempre tributável** (28%, ou 35% em jurisdição não cooperante, com opção de englobamento).
 2. Se `isSecurityToken == false`:
-    * Se `fiscalEligibility == NON_COOPERATING`: **Sempre tributável** (28% ou englobamento) por força do Artigo 10.º, n.º 21 do CIRS, revogando o benefício da isenção por prazo.
+    * Se `fiscalEligibility == NON_COOPERATING`: **Sempre tributável** (35% ou englobamento) por força do Artigo 10.º, n.º 21 e do Artigo 72.º, n.º 4 do CIRS, revogando o benefício da isenção por prazo.
     * Se `fiscalEligibility == COOPERATING`:
         * Dias detidos < 365: **Tributável** (28% ou englobamento).
         * Dias detidos >= 365: **Isento**.
@@ -314,7 +313,7 @@ A data da transferência em si (`acquisitionDate` do novo local) **não influenc
 
 **Cálculo:**
 - Mais-valia = 30.000€ - 15.000€ = **15.000€**
-- Tributação: **Tributável** à taxa autónoma de 28% no **Anexo J, Quadro 9.4A**. A isenção dos 365 dias é revogada por força do Art. 10.º, n.º 21.
+- Tributação: **Tributável** à taxa agravada de 35% no **Anexo J, Quadro 9.4A**. A isenção dos 365 dias é revogada por força do Art. 10.º, n.º 21 e do Art. 72.º, n.º 4.
 
 #### ➤ Caso 3: venda para FIAT com taxa em cripto
 **Exemplo:**
@@ -412,7 +411,7 @@ O fluxo lógico depende diretamente da elegibilidade da entidade detentora:
 **Resultado:**
 - Revogação de neutralidade: Apuramento imediato de mais-valia comercial.
   - Mais-valia = 25.000€ (valor de mercado de realização) - 15.000€ (custo) = **10.000€**
-- Ação: **Tributável** à taxa de 28% no **Anexo J, Quadro 9.4A**.
+- Ação: **Tributável** à taxa agravada de 35% no **Anexo J, Quadro 9.4A**.
 - Cria novo lote de ETH na CaymanExchange:
   - `acquisitionDate = 2024-07-01`
   - `costPerUnit = 25.000€ / 0.3 = 83.333,33€/ETH`
@@ -616,9 +615,9 @@ Como os protocolos *DeFi* correm em contratos sem localização geográfica trad
 
 **Depósitos:** criam novos lotes com o custo real (no caso de uma compra) ou com **custo zero** (no caso de rendimentos passivos recebidos diretamente em criptoativos).
 
-**Alienações para FIAT, bens ou serviços:** Curto prazo (< 365 dias) é sempre tributado a 28%. Longo prazo (≥ 365 dias) em países cooperantes é isento. Transações em paraísos fiscais perdem o direito a isenção de longo prazo.
+**Alienações para FIAT, bens ou serviços:** Curto prazo (< 365 dias) é sempre tributado a 28%. Longo prazo (≥ 365 dias) em países cooperantes é isento. Transações em paraísos fiscais perdem o direito a isenção de longo prazo e pagam a taxa agravada de 35%.
   - Se operado em jurisdição cooperante: são **tributáveis** (Categoria G) se detidos por menos de 365 dias, e estão **excluídos de tributação** se detidos por 365 dias ou mais (exceto *security tokens*).
-  - Se operado em jurisdição não cooperante: Sempre tributável na Categoria G (28%).
+  - Se operado em jurisdição não cooperante: Sempre tributável na Categoria G (35%).
   
 **Alienações de NFT:** São tributados em Portugal, mas estão excluídos do regime especial de criptoativos.  Os ganhos obtidos com a sua venda enquadram-se nas regras gerais de mais-valias do IRS
   - Vendas ocasionais (Categoria G)

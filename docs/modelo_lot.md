@@ -1,11 +1,11 @@
 # Especificação técnica: modelo de sub-lotes e inventário (`Lot`)
 
-Representa a estrutura de dados utilizada pelo motor analítico em tempo de execução para gerir o inventário de criptoativos em conformidade com o Artigo 43.º, n.º 9 do CIRS. Este modelo suporta a agregação de frações provenientes de transferências neutras através de um histórico detalhado de proveniência (`provenance_history`).
+Este modelo representa a estrutura de dados utilizada pelo motor analítico em tempo de execução para gerir o inventário de criptoativos em conformidade com o Artigo 43.º, n.º 9 do CIRS. Este modelo suporta a agregação de frações provenientes de transferências neutras através de um histórico de proveniência (`provenance_history`).
 
 | Campo | Tipo | Descrição | Obrigatório |
 | :--- | :--- | :--- | :--- |
 | `id` | String | Identificador único do lote (ex: UUID). | Sim |
-| `entity_id` | String | O identificador do silo analítico (o nome da exchange ou a constante global de self-custody). | Sim |
+| `entity_id` | String | O identificador da entidade (o nome da exchange ou a constante global de self-custody). | Sim |
 | `asset` | String | O símbolo do criptoativo (ex: "BTC", "ETH"). | Sim |
 | `acquisition_date` | String | Data em que o lote macro consolidado entrou na carteira atual (ISO 8601). | Sim |
 | `amount` | Double | A quantidade total acumulada deste ativo no lote (somatório das sub-frações). | Sim |
@@ -17,18 +17,18 @@ Representa a estrutura de dados utilizada pelo motor analítico em tempo de exec
 
 ### Regra de mapeamento de entidades
 
-Para cumprir a legislação fiscal portuguesa, o motor não pode criar pilhas FIFO isoladas para cada endereço físico ou chave pública de carteiras privadas. O pipeline deve injetar os lotes na pilha associando-os ao `entity_id` correto com base no `type` da carteira de destino:
+Para cumprir a legislação fiscal portuguesa, o motor não cria pilhas FIFO isoladas por endereço ou chave pública. Os lotes são associados ao `entity_id` definido pelo `type` da carteira de destino:
 
-1. **Exchanges (silo por plataforma):** Se a carteira for `type: 'Exchange'`, o `entity_id` assume diretamente o nome da plataforma de origem.
+1. **Exchanges (uma entidade por plataforma):** Se a carteira for `type: 'Exchange'`, o `entity_id` assume o nome da plataforma de origem.
    * *Exemplo:* Uma compra na Kraken gera um lote com `entity_id: "Kraken"`.
-2. **Self-Custody (silo global unificado):** Se a carteira for `type: 'Cold Wallet'` ou `'Hot Wallet'`, o motor ignora o nome individual (Ledger, Metamask, etc.) e força o agrupamento usando a string única: **`"SELF_CUSTODY_GLOBAL"`**.
-3. **Third-Party (sem silo):** Se for `type: 'Other'`, o motor desconsidera as operações nativas e nunca gera um `HybridLot`.
+2. **Self-custody (entidade global):** Se a carteira for `type: 'Cold Wallet'` ou `'Hot Wallet'`, o motor ignora o nome individual (Ledger, MetaMask, etc.) e usa a constante **`"SELF_CUSTODY_GLOBAL"`**.
+3. **Terceiros (sem entidade):** Se for `type: 'Other'`, o motor ignora as operações nativas e nunca cria um lote para essa carteira.
 
 ---
 
 ### Estrutura de objetos em `provenance_history`
 
-Cada item da lista representa a "certidão de nascimento" fiscal de um sub-lote original individualizado:
+Cada item da lista representa a aquisição original de um sub-lote:
 
 | Campo | Tipo | Descrição |
 | :--- | :--- | :--- |
@@ -40,28 +40,28 @@ Cada item da lista representa a "certidão de nascimento" fiscal de um sub-lote 
 
 ### Comportamento analítico no _pipeline_ (gestão de pilhas)
 
-O motor manipula a lista de lotes (`List<Lot>`) ordenada dinamicamente pela data de aquisição dentro de cada silo através de duas regras operacionais:
+O motor ordena a lista de lotes (`List<Lot>`) pela data de aquisição dentro de cada entidade, com duas regras:
 
 #### 1. Fusão neutra (agregação de lotes)
-Ao transferir frações de ativos entre carteiras titulares do mesmo utilizador, o evento é classificado como fiscalmente neutro. O motor localiza o silo de destino através do `entity_id`:
+Ao transferir frações de ativos entre carteiras titulares do mesmo utilizador, o evento é classificado como fiscalmente neutro. O motor localiza a entidade de destino através do `entity_id`:
 * Se os ativos forem consolidados (ex: transferência de várias exchanges para uma Ledger), o motor cria um único `Lot` macro.
 * A flag `is_aggregated` é marcada como `true`.
 * O `amount` total passa a ser o somatório das partes.
 * As sub-frações individuais são injetadas em `provenance_history`, preservando intactas as suas `original_acquisition_date` e `cost_per_unit` originais.
 
 #### 2. Consumo FIFO fracionado (cisão de lotes)
-Quando ocorre uma alienação onerosa (venda para Fiat, permuta por outro ativo ou transferência para uma carteira do tipo `'Other'`), o algoritmo localiza a pilha do silo correspondente e ordena os elementos contidos em `provenance_history` de forma cronológica pela data mais antiga. Se a venda for parcial:
+Numa alienação onerosa (venda por euros, permuta ou transferência para uma carteira `'Other'`), o motor localiza a pilha da entidade e ordena os elementos de `provenance_history` pela data mais antiga. Se a venda for parcial:
 * O motor abate o `amount` do sub-lote interno que está no topo do FIFO.
 * Deduz proporcionalmente o `amount` do lote macro principal.
 * Se um sub-lote for totalmente consumido, é removido da lista `provenance_history`.
-* Todo o histórico de mutações e a linhagem anterior são mantidos intactos em memória para auditorias futuras da Autoridade Tributária (AT).
+* O histórico de mutações mantém-se em memória para auditoria.
 
 ---
 
 ### Exemplo de Payload `Lot` (JSON)
 
 #### Cenário A: Lote consolidado (agregado)
-Representa um lote de Bitcoin armazenado no silo global de *Self-Custody*, resultante da fusão de duas frações compradas em momentos e preços diferentes:
+Representa um lote de Bitcoin na entidade global de *self-custody*, resultante da fusão de duas frações compradas em momentos e preços diferentes:
 
 ```json
 {
@@ -88,8 +88,8 @@ Representa um lote de Bitcoin armazenado no silo global de *Self-Custody*, resul
 
 ```
 
-#### Cenario B: Lote direto (não agregado)
-Representa uma compra direta e isolada numa exchange. Como não houve fusão de frações, a propriedade `is_aggregated` é false e o `provenance_history` contém apenas a "certidão de nascimento" única do próprio lote:
+#### Cenário B: Lote direto (não agregado)
+Representa uma compra direta e isolada numa exchange. Como não houve fusão de frações, a propriedade `is_aggregated` é false e o `provenance_history` contém apenas o registo da aquisição original:
 
 ```json
 {

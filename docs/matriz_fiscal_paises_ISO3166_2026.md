@@ -30,7 +30,7 @@ A existência de uma convenção para evitar a dupla tributação (CDT) não anu
 
 ### 2. Base de dados de consulta (Mapeamento completo IRS)
 
-| Cód. Num. | Cód. Alf2 | Cód. Alf3 | Designação (Português) | Designação em Inglês | Cooperação Fiscal | Possui CDT (Vigente) | Alíquota IRS (Anexo J) |
+| Cód. Num. | Cód. Alf2 | Cód. Alf3 | Designação (Português) | Designação em Inglês | Cooperação Fiscal | Possui CDT (Vigente) | Taxa IRS (Anexo J) |
 | :---: | :---: | :---: | :--- | :--- | :---: | :---: | :---: |
 | 004 | AF | AFG | AFEGANISTÃO | AFGHANISTAN | Cooperante | Não | 28% (Geral) |
 | 710 | ZA | ZAF | ÁFRICA DO SUL | SOUTH AFRICA, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
@@ -190,7 +190,7 @@ A existência de uma convenção para evitar a dupla tributação (CDT) não anu
 | 776 | TO | TON | TONGA | TONGA, KINGDOM OF | Não Cooperante | Não | 35% (Agravada) |
 | 780 | TT | TTO | TRINDADE E TOBAGO | TRINIDAD AND TOBAGO, REPUBLIC OF | Não Cooperante | Não | 35% (Agravada) |
 | 798 | TV | TUV | TUVALU | TUVALU | Não Cooperante | Não | 35% (Agravada) |
-| 858 | UY | URY | URUGUAI | URUGUAI, EASTERN REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
+| 858 | UY | URY | URUGUAI | URUGUAY, EASTERN REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
 | 548 | VU | VUT | VANUATU | VANUATU, REPUBLIC OF | Não Cooperante | Não | 35% (Agravada) |
 
 ---
@@ -199,6 +199,6 @@ A existência de uma convenção para evitar a dupla tributação (CDT) não anu
 
 Países omitidos nesta tabela seguem o padrão regulamentar de Cooperante (28%), exceto se pertencerem aos sub-regimes específicos estipulados na Portaria n.º 150/2004.
 
-Para efeitos de mais-valias de criptoativos (Anexo J), a classificação da coluna Cooperação Fiscal determina a alíquota de forma absoluta. Jurisdições como Luxemburgo, Malta e Suíça encontram-se integradas nos sistemas de cooperação internacional ou da União Europeia, sendo incorreto atribuir-lhes o estatuto de não cooperante ou a alíquota de 35%.
+Para efeitos de mais-valias de criptoativos (Anexo J), a classificação da coluna Cooperação Fiscal determina a taxa aplicável. Jurisdições como Luxemburgo, Malta e Suíça encontram-se integradas nos sistemas de cooperação internacional ou da União Europeia, sendo incorreto atribuir-lhes o estatuto de não cooperante ou a taxa de 35%.
 
 As convenções de dupla tributação com a Suécia (2022) e a Finlândia (2019) foram denunciadas e o tratado com o Quénia não se encontra vigente. Estes estados permanecem classificados como cooperantes devido às regras gerais de transparência, mas não partilham de regimes de benefícios recíprocos ativos decorrentes de CDT.
