@@ -11,13 +11,13 @@ flowchart TD
     %% RETIRADAS / VENDAS
     B -->|Withdrawal<br>Alienação não-cripto| D[Evento Tributável]
     D --> D0{Jurisdição Cooperante?}
-    D0 -->|Não| D2[Sempre Tributável<br>Isenção revogada pelo Art 10 n21]
+    D0 -->|Não| D2[Sempre Tributável<br>Taxa agravada 35%<br>Sem isenção]
     D0 -->|Sim| D1{É Security Token?}
-    D1 -->|Sim| D2[Sempre Tributável<br> Sem isenção 365 dias]
+    D1 -->|Sim| D7[Sempre Tributável<br>28%<br>Sem isenção 365 dias]
     D1 -->|Não| D3[Verificar Dias Detidos]
-    D3 -->|< 365 dias| D4[Tributável<br> Cat. G]
+    D3 -->|< 365 dias| D4[Tributável<br>28%<br>Cat. G]
     D3 -->|&gt= 365 dias| D5[Isento<br> Cat. G]
-    D2 & D4 & D5 --> D6[Apurar Mais-Valia FIFO<br> Encaminhar p/ Anexo conforme matriz]
+    D2 & D7 & D4 & D5 --> D6[Apurar Mais-Valia FIFO<br> Encaminhar p/ Anexo conforme matriz]
 
     %% TRANSFERÊNCIAS
     B -->|Transfer/Transferência| E[Evento Fiscalmente Neutro]
@@ -27,7 +27,7 @@ flowchart TD
 
     %% PERMUTAS / TRADES
     B -->|Trade/Permuta| F0{Jurisdição Cooperante?}
-    F0 -->|Não| F_Tributavel[Revoga Neutralidade<br> Apura Mais-Valia Imediata Cat. G]
+    F0 -->|Não| F_Tributavel[Revoga Neutralidade<br> Apura Mais-Valia Imediata<br>Cat. G, taxa agravada 35%]
     F0 -->|Sim| F["Evento Neutro<br> 'Art. 10.º, n.º 20'"]
     F --> F1[Consumir Lot do ativo<br> entregue 'FIFO']
     F1 --> F2[Criar novo Lot para ativo<br> recebido]

@@ -6,7 +6,7 @@ Este documento descreve as propriedades brutas que o motor de cálculo espera re
 | :--- | :--- | :--- | :--- |
 | `id` | String | Identificador único da transação. | Sim |
 | `date` | String | Data da transação no formato ISO 8601. | Sim |
-| `type` | String | Tipo de transação: `"deposit"`, `"withdrawal"`, `"trade"`. | Sim |
+| `type` | String | Tipo de transação: `"deposit"`, `"withdrawal"`, `"trade"` ou `"transfer"`. | Sim |
 | `fromAssetSymbol` | String | Símbolo do ativo de origem (para `withdrawal` e `trade`). | Não |
 | `fromAmount` | Number | Quantidade do ativo de origem. | Não |
 | `fromWalletId` | String | ID da carteira de origem. | Não |
@@ -16,9 +16,11 @@ Este documento descreve as propriedades brutas que o motor de cálculo espera re
 | `feeAmount` | Number | Quantidade da taxa paga. | Não |
 | `feeAssetSymbol` | String | Símbolo do ativo em que a taxa foi paga (ex: "EUR", "BNB"). | Não |
 | `feeFiatValue` | Number | Valor em euros da taxa no exato momento da operação. Deve ser sempre expresso em euros, independentemente do ativo usado para pagar a comissão. Utilizado para deduzir o encargo (Art. 51.º do CIRS) e para dar baixa física da fração no inventário FIFO. **Condicional** (ver regra abaixo). | Condicional |
-| `fiatValue` | Number | Valor total em FIAT da transação (para `deposit`/`withdrawal`). | Não |
+| `fiatValue` | Number | Valor total em euros da transação. Numa compra, o valor pago; numa venda, o valor recebido; numa permuta, o valor de mercado do ativo entregue. | Não |
 | `tag` | String | **Chave fixa em inglês** que categoriza a transação (`"buy"`, `"sell"`, `"staking"`, etc.). | Não |
 | `notes` | String | Notas adicionais do utilizador. | Não |
+| `hash` | String | Hash da transação na blockchain. | Não |
+| `isSecurityToken` | Boolean | Marca o ativo como valor mobiliário, sem direito à isenção dos 365 dias. | Não |
 
 ### Regra de obrigatoriedade de `feeFiatValue`
 
@@ -28,7 +30,7 @@ Este documento descreve as propriedades brutas que o motor de cálculo espera re
 2. `feeAssetSymbol` é um criptoativo (qualquer valor diferente de `"EUR"` ou outra moeda fiat).
 3. `type` não é `"deposit"` com `tag` de rendimento passivo (`"staking"`, `"airdrop"`, `"interest"`, `"rewards"`, `"defi"`).
 
-Nos depósitos de rendimento passivo, o protocolo suporta o custo de rede ou este simplesmente não existe do ponto de vista do recetor, pelo que `feeFiatValue` não é aplicável e é ignorado mesmo que preenchido.
+Nos depósitos de rendimento passivo, a taxa de rede não é suportada pelo recetor, pelo que `feeFiatValue` não se aplica e é ignorado mesmo que esteja preenchido.
 
 Se as três condições se verificarem e `feeFiatValue` estiver ausente ou nulo, o motor marca a transação com o estado `INCOMPLETE`, exclui-a do cálculo de mais-valias e do relatório de exportação, e regista-a na lista de transações pendentes para revisão. O valor pode ser fornecido manualmente pelo utilizador ou obtido por API de cotação histórica.
 
