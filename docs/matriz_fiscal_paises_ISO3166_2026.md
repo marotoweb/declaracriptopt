@@ -212,7 +212,7 @@ A existência de uma convenção para evitar a dupla tributação (CDT) não anu
 | 792 | TR | TUR | TURQUIA | TURKEY, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
 | 798 | TV | TUV | TUVALU | TUVALU | Não Cooperante | Não | 35% (Agravada) |
 | 804 | UA | UKR | UCRÂNIA | UKRAINE | Cooperante | Sim | 28% (Geral) |
-| 858 | UY | URY | URUGUAI | URUGUAY, EASTERN REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
+| 858 | UY | URY | URUGUAI | URUGUAY, EASTERN REPUBLIC OF | Cooperante | Não | 28% (Geral) |
 | 548 | VU | VUT | VANUATU | VANUATU, REPUBLIC OF | Não Cooperante | Não | 35% (Agravada) |
 | 862 | VE | VEN | VENEZUELA | VENEZUELA, BOLIVARIAN REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
 | 704 | VN | VNM | VIETNAME | VIET NAM, SOCIALIST REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
