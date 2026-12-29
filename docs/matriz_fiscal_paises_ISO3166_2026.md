@@ -24,7 +24,7 @@ A aplicação da taxa autónoma base de 28% sobre as mais-valias líquidas gerad
 
 Mesmo que os sub-lotes contidos no provenance_history comprovem um período de detenção igual ou superior a 365 dias, o direito à isenção de mais-valias de criptoativos é revogado (Art. 43.º, n.º 9 do CIRS). A totalidade da mais-valia é tributada à taxa de 35%.
 
-A existência de uma convenção para evitar a dupla tributação (CDT) não anula o estatuto de não cooperante para efeitos de tributação de criptoativos no Anexo J. Se o estatuto for não cooperante, aplica-se a taxa de 35%, mesmo que exista CDT (como acontece com os Emirados Árabes Unidos). A coluna CDT serve apenas para cálculo de retenções na fonte sobre dividendos ou juros, não para a taxa liberatória de mais-valias de criptoativos.
+A existência de uma convenção para evitar a dupla tributação (CDT) não anula o estatuto de não cooperante para efeitos de tributação de criptoativos no Anexo J. Se o estatuto for não cooperante, aplica-se a taxa de 35%, mesmo que exista CDT (como acontece com o Panamá). A coluna CDT serve apenas para cálculo de retenções na fonte sobre dividendos ou juros, não para a taxa liberatória de mais-valias de criptoativos.
 
 ---
 
@@ -143,7 +143,7 @@ A existência de uma convenção para evitar a dupla tributação (CDT) não anu
 | 850 | VI | VIR | ILHAS VIRGENS DOS ESTADOS UNIDOS | VIRGIN ISLANDS OF THE UNITED STATES | Não Cooperante | Não | 35% (Agravada) |
 | 356 | IN | IND | ÍNDIA | INDIA, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
 | 360 | ID | IDN | INDONÉSIA | INDONESIA, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
-| 364 | IR | IRN | IRRÃO | IRAN, ISLAMIC REPUBLIC OF | Cooperante | Não | 28% (Geral) |
+| 364 | IR | IRN | IRÃO | IRAN, ISLAMIC REPUBLIC OF | Cooperante | Não | 28% (Geral) |
 | 368 | IQ | IRQ | IRAQUE | IRAQ, REPUBLIC OF | Cooperante | Não | 28% (Geral) |
 | 372 | IE | IRL | IRLANDA | IRELAND | Cooperante | Sim | 28% (Geral) |
 | 352 | IS | ISL | ISLÂNDIA | ICELAND, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
@@ -156,7 +156,9 @@ A existência de uma convenção para evitar a dupla tributação (CDT) não anu
 | 400 | JO | JOR | JORDÂNIA | JORDAN, HASHEMITE KINGDOM OF | Não Cooperante | Não | 35% (Agravada) |
 | 422 | LB | LBN | LÍBANO | LEBANON (LEBANESE REPUBLIC) | Não Cooperante | Não | 35% (Agravada) |
 | 430 | LR | LBR | LIBÉRIA | LIBERIA, REPUBLIC OF | Não Cooperante | Não | 35% (Agravada) |
+| 428 | LV | LVA | LETÓNIA | LATVIA, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
 | 438 | LI | LIE | LIECHTENSTEIN | LIECHTENSTEIN, PRINCIPALITY OF | Cooperante | Sim | 28% (Geral) |
+| 440 | LT | LTU | LITUÂNIA | LITHUANIA, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
 | 442 | LU | LUX | LUXEMBURGO | LUXEMBOURG, GRAND DUCHY OF | Cooperante | Sim | 28% (Geral) |
 | 446 | MO | MAC | MACAU | MACAU (SPECIAL ADMINISTRATIVE REGION) | Não Cooperante | Não | 35% (Agravada) |
 | 462 | MV | MDV | MALDIVAS | MALDIVES, REPUBLIC OF | Não Cooperante | Não | 35% (Agravada) |
@@ -166,12 +168,16 @@ A existência de uma convenção para evitar a dupla tributação (CDT) não anu
 | 500 | MS | MSR | MONSERRATE | MONTSERRAT | Não Cooperante | Não | 35% (Agravada) |
 | 520 | NR | NRU | NAURU | NAURU, REPUBLIC OF | Não Cooperante | Não | 35% (Agravada) |
 | 570 | NU | NIU | NIUE | NIUE | Não Cooperante | Não | 35% (Agravada) |
+| 578 | NO | NOR | NORUEGA | NORWAY, KINGDOM OF | Cooperante | Sim | 28% (Geral) |
 | 512 | OM | OMN | OMÃ | OMAN, SULTANATE OF | Não Cooperante | Sim | 35% (Agravada) |
+| 528 | NL | NLD | PAÍSES BAIXOS | NETHERLANDS, KINGDOM OF THE | Cooperante | Sim | 28% (Geral) |
 | 591 | PA | PAN | PANAMÁ | PANAMA, REPUBLIC OF | Não Cooperante | Sim | 35% (Agravada) |
+| 616 | PL | POL | POLÓNIA | POLAND, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
 | 620 | PT | PRT | PORTUGAL | PORTUGAL (PORTUGUESE REPUBLIC) | Cooperante | N/A | Taxa Nacional |
 | 630 | PR | PRI | PORTO RICO | PUERTO RICO | Não Cooperante | Não | 35% (Agravada) |
 | 404 | KE | KEN | QUÉNIA | KENYA, REPUBLIC OF | Cooperante | Não (Não vigente) | 28% (Geral) |
 | 826 | GB | GBR | REINO UNIDO | UNITED KINGDOM | Cooperante | Sim | 28% (Geral) |
+| 642 | RO | ROU | ROMÉNIA | ROMANIA | Cooperante | Sim | 28% (Geral) |
 | 882 | WS | WSM | SAMOA | SAMOA, INDEPENDENT STATE OF | Não Cooperante | Não | 35% (Agravada) |
 | 016 | AS | ASM | SAMOA AMERICANA | AMERICAN SAMOA | Não Cooperante | Não | 35% (Agravada) |
 | 654 | SH | SHN | SANTA HELENA | SAINT HELENA | Não Cooperante | Não | 35% (Agravada) |
