@@ -43,16 +43,16 @@ A existência de uma convenção para evitar a dupla tributação (CDT) não anu
 | 028 | AG | ATG | ANTÍGUA E BARBUDA | ANTIGUA AND BARBUDA | Não Cooperante | Não | 35% (Agravada) |
 | 682 | SA | SAU | ARÁBIA SAUDITA | SAUDI ARABIA, KINGDOM OF | Cooperante | Sim | 28% (Geral) |
 | 012 | DZ | DZA | ARGÉLIA | ALGERIA, DEMOCRATIC PEOPLE'S REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
-| 032 | AR | ARG | ARGENTINA | ARGENTINE REPUBLIC | Cooperante | Sim | 28% (Geral) |
+| 032 | AR | ARG | ARGENTINA | ARGENTINE REPUBLIC | Cooperante | Não | 28% (Geral) |
 | 051 | AM | ARM | ARMÉNIA | ARMENIA | Cooperante | Não | 28% (Geral) |
 | 533 | AW | ABW | ARUBA | ARUBA | Não Cooperante | Não | 35% (Agravada) |
-| 036 | AU | AUS | AUSTRÁLIA | AUSTRALIA, COMMONWEALTH OF | Cooperante | Sim | 28% (Geral) |
+| 036 | AU | AUS | AUSTRÁLIA | AUSTRALIA, COMMONWEALTH OF | Cooperante | Não | 28% (Geral) |
 | 040 | AT | AUT | ÁUSTRIA | AUSTRIA, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
-| 031 | AZ | AZE | AZERBAIDJÃO | AZERBAIJAN, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
+| 031 | AZ | AZE | AZERBAIDJÃO | AZERBAIJAN, REPUBLIC OF | Cooperante | Não | 28% (Geral) |
 | 044 | BS | BHS | BAHAMAS | BAHAMAS, COMMONWEALTH OF THE | Não Cooperante | Não | 35% (Agravada) |
 | 048 | BH | BHR | BAHREIN | BAHRAIN, KINGDOM OF | Não Cooperante | Sim | 35% (Agravada) |
 | 050 | BD | BGD | BANGLADESH | BANGLADESH, PEOPLE'S REPUBLIC OF | Cooperante | Não | 28% (Geral) |
-| 052 | BB | BRB | BARBADOS | BARBADOS | Não Cooperante | Não | 35% (Agravada) |
+| 052 | BB | BRB | BARBADOS | BARBADOS | Não Cooperante | Sim | 35% (Agravada) |
 | 056 | BE | BEL | BÉLGICA | BELGIUM, KINGDOM OF | Cooperante | Sim | 28% (Geral) |
 | 084 | BZ | BLZ | BELIZE | BELIZE | Não Cooperante | Não | 35% (Agravada) |
 | 204 | BJ | BEN | BENIN | BENIN, REPUBLIC OF | Cooperante | Não | 28% (Geral) |
@@ -84,16 +84,17 @@ A existência de uma convenção para evitar a dupla tributação (CDT) não anu
 | 180 | CD | COD | CONGO (REP. DEMOCRÁTICA DO) | CONGO, DEMOCRATIC REPUBLIC OF THE | Cooperante | Não | 28% (Geral) |
 | 410 | KR | KOR | COREIA (REPÚBLICA DA) | KOREA, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
 | 408 | KP | PRK | COREIA (REP. DEM. POPULAR DA) | KOREA, DEMOCRATIC PEOPLE'S REPUBLIC OF | Cooperante | Não | 28% (Geral) |
+| 384 | CI | CIV | COSTA DO MARFIM | COTE D'IVOIRE, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
 | 191 | HR | HRV | CROÁCIA | CROATIA, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
-| 192 | CU | CUB | CUBA | CUBA, REPUBLIC OF | Cooperante | Não | 28% (Geral) |
+| 192 | CU | CUB | CUBA | CUBA, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
 | 531 | CW | CUW | CURAÇAO | CURAÇAO | Não Cooperante | Não | 35% (Agravada) |
 | 208 | DK | DNK | DINAMARCA | DENMARK, KINGDOM OF | Cooperante | Sim | 28% (Geral) |
 | 212 | DM | DMA | DOMINICA | DOMINICA, COMMONWEALTH OF | Não Cooperante | Não | 35% (Agravada) |
-| 214 | DO | DOM | DOMINICANA (REPÚBLICA) | DOMINICAN REPUBLIC | Cooperante | Sim | 28% (Geral) |
-| 818 | EG | EGY | EGIPTO | EGYPT, ARAB REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
-| 222 | SV | SLV | EL SALVADOR | EL SALVADOR, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
+| 214 | DO | DOM | DOMINICANA (REPÚBLICA) | DOMINICAN REPUBLIC | Cooperante | Não | 28% (Geral) |
+| 818 | EG | EGY | EGIPTO | EGYPT, ARAB REPUBLIC OF | Cooperante | Não | 28% (Geral) |
+| 222 | SV | SLV | EL SALVADOR | EL SALVADOR, REPUBLIC OF | Cooperante | Não | 28% (Geral) |
 | 784 | AE | ARE | EMIRADOS ÁRABES UNIDOS | UNITED ARAB EMIRATES | Cooperante | Sim | 28% (Geral) |
-| 218 | EC | ECU | EQUADOR | ECUADOR, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
+| 218 | EC | ECU | EQUADOR | ECUADOR, REPUBLIC OF | Cooperante | Não | 28% (Geral) |
 | 232 | ER | ERI | ERITREIA | ERITREA, STATE OF | Cooperante | Não | 28% (Geral) |
 | 703 | SK | SVK | ESLOVÁQUIA | SLOVAKIA (SLOVAK REPUBLIC) | Cooperante | Sim | 28% (Geral) |
 | 705 | SI | SVN | ESLOVÉNIA | SLOVENIA, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
@@ -102,7 +103,7 @@ A existência de uma convenção para evitar a dupla tributação (CDT) não anu
 | 233 | EE | EST | ESTÓNIA | ESTONIA, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
 | 231 | ET | ETH | ETIÓPIA | ETHIOPIA, FEDERAL DEMOCRATIC REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
 | 242 | FJ | FJI | FIJI | FIJI, REPUBLIC OF THE FIJI ISLANDS | Não Cooperante | Não | 35% (Agravada) |
-| 608 | PH | PHL | FILIPINAS | PHILIPPINES, REPUBLIC OF THE | Cooperante | Sim | 28% (Geral) |
+| 608 | PH | PHL | FILIPINAS | PHILIPPINES, REPUBLIC OF THE | Cooperante | Não | 28% (Geral) |
 | 246 | FI | FIN | FINLÂNDIA | FINLAND, REPUBLIC OF | Cooperante | Não (Denunciada) | 28% (Geral) |
 | 250 | FR | FRA | FRANÇA | FRANCE | Cooperante | Sim | 28% (Geral) |
 | 266 | GA | GAB | GABÃO | GABONESE REPUBLIC | Cooperante | Não | 28% (Geral) |
@@ -114,7 +115,7 @@ A existência de uma convenção para evitar a dupla tributação (CDT) não anu
 | 300 | GR | GRC | GRÉCIA | GREECE (HELLENIC REPUBLIC) | Cooperante | Sim | 28% (Geral) |
 | 312 | GP | GLP | GUADALUPE | GUADELOUPE (DEPARTEMENT DE LA) | Cooperante | Não | 28% (Geral) |
 | 316 | GU | GUM | GUAM | GUAM | Cooperante | Não | 28% (Geral) |
-| 320 | GT | GTM | GUATEMALA | GUATEMALA, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
+| 320 | GT | GTM | GUATEMALA | GUATEMALA, REPUBLIC OF | Cooperante | Não | 28% (Geral) |
 | 831 | GG | GGY | GUERNESEY | GUERNSEY | Não Cooperante | Não | 35% (Agravada) |
 | 328 | GY | GUY | GUIANA | GUYANA, CO-OPERATIVE REPUBLIC OF | Não Cooperante | Não | 35% (Agravada) |
 | 254 | GF | GUF | GUIANA FRANCESA | FRENCH GUIANA (DEPARTEMENT DE LA) | Cooperante | Não | 28% (Geral) |
@@ -122,7 +123,7 @@ A existência de uma convenção para evitar a dupla tributação (CDT) não anu
 | 624 | GW | GNB | GUINÉ-BISSAU | GUINEA-BISSAU, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
 | 226 | GQ | GNQ | GUINÉ EQUATORIAL | EQUATORIAL GUINEA, REPUBLIC OF | Cooperante | Não | 28% (Geral) |
 | 332 | HT | HTI | HAITI | HAITI, REPUBLIC OF | Cooperante | Não | 28% (Geral) |
-| 340 | HN | HND | HONDURAS | HONDURAS, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
+| 340 | HN | HND | HONDURAS | HONDURAS, REPUBLIC OF | Cooperante | Não | 28% (Geral) |
 | 344 | HK | HKG | HONG-KONG | HONG KONG (SPECIAL ADMINISTRATIVE REGION) | Cooperante | Sim | 28% (Geral) |
 | 348 | HU | HUN | HUNGRIA | HUNGARY, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
 | 887 | YE | YEM | IÉMEN | YEMEN, REPUBLIC OF | Não Cooperante | Não | 35% (Agravada) |
@@ -154,17 +155,23 @@ A existência de uma convenção para evitar a dupla tributação (CDT) não anu
 | 832 | JE | JEY | JERSEY | JERSEY | Não Cooperante | Não | 35% (Agravada) |
 | 262 | DJ | DJI | JIBUTI | DJIBOUTI, REPUBLIC OF | Não Cooperante | Não | 35% (Agravada) |
 | 400 | JO | JOR | JORDÂNIA | JORDAN, HASHEMITE KINGDOM OF | Não Cooperante | Não | 35% (Agravada) |
+| 414 | KW | KWT | KOWEIT | KUWAIT, STATE OF | Cooperante | Sim | 28% (Geral) |
 | 422 | LB | LBN | LÍBANO | LEBANON (LEBANESE REPUBLIC) | Não Cooperante | Não | 35% (Agravada) |
 | 430 | LR | LBR | LIBÉRIA | LIBERIA, REPUBLIC OF | Não Cooperante | Não | 35% (Agravada) |
 | 428 | LV | LVA | LETÓNIA | LATVIA, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
-| 438 | LI | LIE | LIECHTENSTEIN | LIECHTENSTEIN, PRINCIPALITY OF | Cooperante | Sim | 28% (Geral) |
+| 438 | LI | LIE | LIECHTENSTEIN | LIECHTENSTEIN, PRINCIPALITY OF | Cooperante | Não | 28% (Geral) |
 | 440 | LT | LTU | LITUÂNIA | LITHUANIA, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
 | 442 | LU | LUX | LUXEMBURGO | LUXEMBOURG, GRAND DUCHY OF | Cooperante | Sim | 28% (Geral) |
-| 446 | MO | MAC | MACAU | MACAU (SPECIAL ADMINISTRATIVE REGION) | Não Cooperante | Não | 35% (Agravada) |
+| 446 | MO | MAC | MACAU | MACAU (SPECIAL ADMINISTRATIVE REGION) | Não Cooperante | Sim | 35% (Agravada) |
 | 462 | MV | MDV | MALDIVAS | MALDIVES, REPUBLIC OF | Não Cooperante | Não | 35% (Agravada) |
 | 470 | MT | MLT | MALTA | MALTA, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
-| 480 | MU | MUS | MAURÍCIA | MAURITIUS, REPUBLIC OF | Não Cooperante | Sim | 35% (Agravada) |
+| 504 | MA | MAR | MARROCOS | MOROCCO, KINGDOM OF | Cooperante | Sim | 28% (Geral) |
+| 480 | MU | MUS | MAURÍCIA | MAURITIUS, REPUBLIC OF | Não Cooperante | Não | 35% (Agravada) |
+| 484 | MX | MEX | MÉXICO | MEXICO (UNITED MEXICAN STATES) | Cooperante | Sim | 28% (Geral) |
+| 508 | MZ | MOZ | MOÇAMBIQUE | MOZAMBIQUE, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
+| 498 | MD | MDA | MOLDOVA | MOLDOVA, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
 | 492 | MC | MCO | MÓNACO | MONACO, PRINCIPALITY OF | Não Cooperante | Não | 35% (Agravada) |
+| 499 | ME | MNE | MONTENEGRO | MONTENEGRO | Cooperante | Sim | 28% (Geral) |
 | 500 | MS | MSR | MONSERRATE | MONTSERRAT | Não Cooperante | Não | 35% (Agravada) |
 | 520 | NR | NRU | NAURU | NAURU, REPUBLIC OF | Não Cooperante | Não | 35% (Agravada) |
 | 570 | NU | NIU | NIUE | NIUE | Não Cooperante | Não | 35% (Agravada) |
@@ -172,12 +179,15 @@ A existência de uma convenção para evitar a dupla tributação (CDT) não anu
 | 512 | OM | OMN | OMÃ | OMAN, SULTANATE OF | Não Cooperante | Sim | 35% (Agravada) |
 | 528 | NL | NLD | PAÍSES BAIXOS | NETHERLANDS, KINGDOM OF THE | Cooperante | Sim | 28% (Geral) |
 | 591 | PA | PAN | PANAMÁ | PANAMA, REPUBLIC OF | Não Cooperante | Sim | 35% (Agravada) |
+| 586 | PK | PAK | PAQUISTÃO | PAKISTAN, ISLAMIC REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
+| 604 | PE | PER | PERU | PERU, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
 | 616 | PL | POL | POLÓNIA | POLAND, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
 | 620 | PT | PRT | PORTUGAL | PORTUGAL (PORTUGUESE REPUBLIC) | Cooperante | N/A | Taxa Nacional |
 | 630 | PR | PRI | PORTO RICO | PUERTO RICO | Não Cooperante | Não | 35% (Agravada) |
 | 404 | KE | KEN | QUÉNIA | KENYA, REPUBLIC OF | Cooperante | Não (Não vigente) | 28% (Geral) |
 | 826 | GB | GBR | REINO UNIDO | UNITED KINGDOM | Cooperante | Sim | 28% (Geral) |
 | 642 | RO | ROU | ROMÉNIA | ROMANIA | Cooperante | Sim | 28% (Geral) |
+| 643 | RU | RUS | RÚSSIA | RUSSIAN FEDERATION | Cooperante | Sim | 28% (Geral) |
 | 882 | WS | WSM | SAMOA | SAMOA, INDEPENDENT STATE OF | Não Cooperante | Não | 35% (Agravada) |
 | 016 | AS | ASM | SAMOA AMERICANA | AMERICAN SAMOA | Não Cooperante | Não | 35% (Agravada) |
 | 654 | SH | SHN | SANTA HELENA | SAINT HELENA | Não Cooperante | Não | 35% (Agravada) |
@@ -185,19 +195,27 @@ A existência de uma convenção para evitar a dupla tributação (CDT) não anu
 | 659 | KN | KNA | SÃO CRISTÓVÃO E NEVES | SAINT KITTS AND NEVIS | Não Cooperante | Não | 35% (Agravada) |
 | 674 | SM | SMR | SÃO MARINHO | SAN MARINO, REPUBLIC OF | Não Cooperante | Sim | 35% (Agravada) |
 | 666 | PM | SPM | SÃO PEDRO E MIQUELÃO | SAINT PIERRE AND MIQUELON | Não Cooperante | Não | 35% (Agravada) |
+| 678 | ST | STP | SÃO TOMÉ E PRÍNCIPE | SAO TOME AND PRINCIPE | Cooperante | Sim | 28% (Geral) |
 | 670 | VC | VCT | SÃO VICENTE E GRANADINAS | SAINT VINCENT AND THE GRENADINES | Não Cooperante | Não | 35% (Agravada) |
-| 690 | SC | SYC | SEICHELES | SEYCHELLES, REPUBLIC OF | Não Cooperante | Sim | 35% (Agravada) |
+| 690 | SC | SYC | SEICHELES | SEYCHELLES, REPUBLIC OF | Não Cooperante | Não | 35% (Agravada) |
+| 686 | SN | SEN | SENEGAL | SENEGAL, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
 | 702 | SG | SGP | SINGAPURA | SINGAPORE, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
 | 748 | SZ | SWZ | SWAZILÂNDIA | SWAZILAND, KINGDOM OF | Não Cooperante | Não | 35% (Agravada) |
 | 744 | SJ | SJM | SVALBARD E JAN MAYEN | SVALBARD AND JAN MAYEN | Não Cooperante | Não | 35% (Agravada) |
 | 752 | SE | SWE | SUÉCIA | SWEDEN, KINGDOM OF | Cooperante | Não (Denunciada) | 28% (Geral) |
 | 756 | CH | CHE | SUÍÇA | SWITZERLAND (SWISS CONFEDERATION) | Cooperante | Sim | 28% (Geral) |
+| 626 | TL | TLS | TIMOR-LESTE | TIMOR-LESTE, DEMOCRATIC REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
 | 772 | TK | TKL | TOQUELAU | TOKELAU (TOKELAU ISLANDS) | Não Cooperante | Não | 35% (Agravada) |
 | 776 | TO | TON | TONGA | TONGA, KINGDOM OF | Não Cooperante | Não | 35% (Agravada) |
 | 780 | TT | TTO | TRINDADE E TOBAGO | TRINIDAD AND TOBAGO, REPUBLIC OF | Não Cooperante | Não | 35% (Agravada) |
+| 788 | TN | TUN | TUNÍSIA | TUNISIA, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
+| 792 | TR | TUR | TURQUIA | TURKEY, REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
 | 798 | TV | TUV | TUVALU | TUVALU | Não Cooperante | Não | 35% (Agravada) |
+| 804 | UA | UKR | UCRÂNIA | UKRAINE | Cooperante | Sim | 28% (Geral) |
 | 858 | UY | URY | URUGUAI | URUGUAY, EASTERN REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
 | 548 | VU | VUT | VANUATU | VANUATU, REPUBLIC OF | Não Cooperante | Não | 35% (Agravada) |
+| 862 | VE | VEN | VENEZUELA | VENEZUELA, BOLIVARIAN REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
+| 704 | VN | VNM | VIETNAME | VIET NAM, SOCIALIST REPUBLIC OF | Cooperante | Sim | 28% (Geral) |
 
 ---
 
